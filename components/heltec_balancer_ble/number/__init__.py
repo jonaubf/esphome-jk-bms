@@ -27,6 +27,13 @@ DEPENDENCIES = ["heltec_balancer_ble"]
 
 CODEOWNERS = ["@syssi"]
 
+try:
+    # ESPHome < 2025.11
+    BASE_NUMBER_SCHEMA = number.NUMBER_SCHEMA
+except AttributeError:
+    # ESPHome >= 2025.11 moved *_SCHEMA constants behind a private name
+    BASE_NUMBER_SCHEMA = number._NUMBER_SCHEMA
+
 DEFAULT_STEP = 1
 
 CONF_CELL_COUNT = "cell_count"
@@ -83,7 +90,7 @@ HeltecNumber = heltec_balancer_ble_ns.class_(
     "HeltecNumber", number.Number, cg.Component
 )
 
-HELTEC_NUMBER_SCHEMA = number.NUMBER_SCHEMA.extend(
+HELTEC_NUMBER_SCHEMA = BASE_NUMBER_SCHEMA.extend(
     {
         cv.GenerateID(): cv.declare_id(HeltecNumber),
         cv.Optional(CONF_ICON, default=ICON_EMPTY): cv.icon,

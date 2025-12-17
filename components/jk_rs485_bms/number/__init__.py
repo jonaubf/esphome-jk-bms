@@ -41,6 +41,13 @@ DEPENDENCIES = ["jk_rs485_bms"]
 
 CODEOWNERS = ["@syssi","@txubelaxu"]
 
+try:
+    # ESPHome < 2025.11
+    BASE_NUMBER_SCHEMA = number.NUMBER_SCHEMA
+except AttributeError:
+    # ESPHome >= 2025.11 moved *_SCHEMA constants behind a private name
+    BASE_NUMBER_SCHEMA = number._NUMBER_SCHEMA
+
 DEFAULT_STEP = 1
 
 UNIT_MICROSECONDS = "us"
@@ -211,7 +218,7 @@ NUMBERS = {
 
 JkRS485BmsNumber = jk_rs485_bms_ns.class_("JkRS485BmsNumber", number.Number, cg.Component)
 
-JK_RS485_NUMBER_SCHEMA = number.NUMBER_SCHEMA.extend(
+JK_RS485_NUMBER_SCHEMA = BASE_NUMBER_SCHEMA.extend(
     {
         cv.GenerateID(): cv.declare_id(JkRS485BmsNumber),
         cv.Optional(CONF_ICON, default=ICON_EMPTY): cv.icon,

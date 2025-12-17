@@ -10,6 +10,13 @@ DEPENDENCIES = ["jk_bms"]
 
 CODEOWNERS = ["@syssi"]
 
+try:
+    # ESPHome < 2025.11
+    BASE_SWITCH_SCHEMA = switch.SWITCH_SCHEMA
+except AttributeError:
+    # ESPHome >= 2025.11 moved *_SCHEMA constants behind a private name
+    BASE_SWITCH_SCHEMA = switch._SWITCH_SCHEMA
+
 ICON_CHARGING = "mdi:battery-charging-50"
 ICON_DISCHARGING = "mdi:battery-charging-50"
 ICON_BALANCER = "mdi:seesaw"
@@ -25,13 +32,13 @@ JkSwitch = jk_bms_ns.class_("JkSwitch", switch.Switch, cg.Component)
 
 CONFIG_SCHEMA = JK_BMS_COMPONENT_SCHEMA.extend(
     {
-        cv.Optional(CONF_CHARGING): switch.SWITCH_SCHEMA.extend(
+        cv.Optional(CONF_CHARGING): BASE_SWITCH_SCHEMA.extend(
             {
                 cv.GenerateID(): cv.declare_id(JkSwitch),
                 cv.Optional(CONF_ICON, default=ICON_CHARGING): cv.icon,
             }
         ).extend(cv.COMPONENT_SCHEMA),
-        cv.Optional(CONF_DISCHARGING): switch.SWITCH_SCHEMA.extend(
+        cv.Optional(CONF_DISCHARGING): BASE_SWITCH_SCHEMA.extend(
             {
                 cv.GenerateID(): cv.declare_id(JkSwitch),
                 cv.Optional(CONF_ICON, default=ICON_DISCHARGING): cv.icon,

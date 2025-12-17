@@ -27,6 +27,13 @@ DEPENDENCIES = ["jk_bms_ble"]
 
 CODEOWNERS = ["@syssi","txubelaxu"]
 
+try:
+    # ESPHome < 2025.11
+    BASE_NUMBER_SCHEMA = number.NUMBER_SCHEMA
+except AttributeError:
+    # ESPHome >= 2025.11 moved *_SCHEMA constants behind a private name
+    BASE_NUMBER_SCHEMA = number._NUMBER_SCHEMA
+
 DEFAULT_STEP = 1
 
 # JK02_24S
@@ -170,7 +177,7 @@ NUMBERS = {
 
 JkNumber = jk_bms_ble_ns.class_("JkNumber", number.Number, cg.Component)
 
-JK_NUMBER_SCHEMA = number.NUMBER_SCHEMA.extend(
+JK_NUMBER_SCHEMA = BASE_NUMBER_SCHEMA.extend(
     {
         cv.GenerateID(): cv.declare_id(JkNumber),
         cv.Optional(CONF_ICON, default=ICON_EMPTY): cv.icon,

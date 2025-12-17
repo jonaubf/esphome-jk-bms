@@ -13,6 +13,13 @@ DEPENDENCIES = ["heltec_balancer_ble"]
 
 CODEOWNERS = ["@syssi"]
 
+try:
+    # ESPHome < 2025.11
+    BASE_SWITCH_SCHEMA = switch.SWITCH_SCHEMA
+except AttributeError:
+    # ESPHome >= 2025.11 moved *_SCHEMA constants behind a private name
+    BASE_SWITCH_SCHEMA = switch._SWITCH_SCHEMA
+
 CONF_BALANCER = "balancer"
 
 ICON_BALANCER = "mdi:seesaw"
@@ -27,7 +34,7 @@ HeltecSwitch = heltec_balancer_ble_ns.class_(
 
 CONFIG_SCHEMA = HELTEC_BALANCER_BLE_COMPONENT_SCHEMA.extend(
     {
-        cv.Optional(CONF_BALANCER): switch.SWITCH_SCHEMA.extend(
+        cv.Optional(CONF_BALANCER): BASE_SWITCH_SCHEMA.extend(
             {
                 cv.GenerateID(): cv.declare_id(HeltecSwitch),
                 cv.Optional(CONF_ICON, default=ICON_BALANCER): cv.icon,
